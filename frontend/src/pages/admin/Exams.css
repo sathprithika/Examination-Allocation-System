@@ -1,134 +1,255 @@
-/* Container */
+/* ================================
+   GLOBAL THEME
+================================ */
+:root {
+  --primary: #6366f1;
+  --secondary: #22d3ee;
+  --danger: #ef4444;
+  --success: #22c55e;
+  --bg: #f1f5f9;
+  --glass: rgba(255, 255, 255, 0.75);
+  --border: rgba(255, 255, 255, 0.3);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ================================
+   PAGE BACKGROUND
+================================ */
 .exams-container {
   min-height: 100vh;
-  padding: 2rem 1rem;
-  background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
-  font-family: 'Inter', sans-serif;
-}
-
-/* Heading */
-h2 {
-  text-align: center;
-  font-size: 2rem;
-  margin-bottom: 2rem;
-  color: #4b5563;
-  font-weight: 700;
-}
-
-/* Grid */
-.exams-grid {
-  display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-}
-
-/* Exam Card */
-.exam-card {
-  background-color: #fff;
-  padding: 1rem 1.2rem;
-  border-radius: 1rem;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  padding: 50px 20px;
+  background: linear-gradient(135deg, #eef2ff, #ecfeff);
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  justify-content: center;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ================================
+   MAIN GLASS CARD
+================================ */
+.exams-card {
+  width: 100%;
+  max-width: 1200px;
+  padding: 35px;
+  border-radius: 22px;
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+  animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================================
+   TITLE
+================================ */
+.page-title {
+  text-align: center;
+  font-size: 30px;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 30px;
+}
+
+/* ================================
+   EXAMS GRID
+================================ */
+.exams-grid {
+  margin-top: 35px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 28px;
+}
+
+/* ================================
+   EXAM CARD (3D + GLOW)
+================================ */
+.exam-card {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.9),
+    rgba(255, 255, 255, 0.7)
+  );
+  border-radius: 20px;
+  padding: 24px;
   position: relative;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.12);
+  transition: all 0.4s ease;
+  overflow: hidden;
+}
+
+/* Glow Border */
+.exam-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  padding: 2px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.exam-card:hover::before {
+  opacity: 1;
 }
 
 .exam-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+  transform: translateY(-8px) rotateX(5deg) rotateY(-5deg);
 }
 
-/* Exam Info */
+/* ================================
+   STATUS BADGE
+================================ */
+.status-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.status-badge.active {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  animation: pulse 1.6s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(34, 197, 94, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+  }
+}
+
+/* ================================
+   CARD CONTENT
+================================ */
 .exam-info h3 {
-  font-size: 1.2rem;
+  font-size: 19px;
   font-weight: 600;
-  margin-bottom: 0.4rem;
-  color: #1f2937;
+  color: #0f172a;
+  margin-bottom: 8px;
 }
 
 .exam-info p {
-  font-size: 0.9rem;
-  color: #6b7280;
-  margin: 0.2rem 0;
+  font-size: 14px;
+  color: #475569;
+  margin: 4px 0;
 }
 
-/* Actions */
+/* ================================
+   ACTION BUTTONS
+================================ */
 .exam-actions {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 0.8rem;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-top: 20px;
 }
 
-/* Allocate Button */
+/* Allocate */
 .allocate-button {
   flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.3rem;
-  padding: 0.5rem 0.6rem;
-  background-color: #6366f1;
-  color: #fff;
-  border-radius: 0.6rem;
+  padding: 12px 16px;
+  border-radius: 14px;
   border: none;
-  font-weight: 600;
-  font-size: 0.9rem;
   cursor: pointer;
-  transition: background 0.2s, transform 0.2s;
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  box-shadow: 0 12px 25px rgba(99, 102, 241, 0.45);
+  transition: all 0.35s ease;
 }
 
 .allocate-button:hover {
-  background-color: #4f46e5;
-  transform: translateY(-1px);
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 18px 40px rgba(99, 102, 241, 0.6);
 }
+/* ================================
+   DELETE BUTTON (HARD OVERRIDE)
+================================ */
+.exam-actions .delete-button {
+  all: unset !important;            /* 🚨 removes ALL inherited styles */
+  width: 46px !important;
+  height: 46px !important;
+  border-radius: 50% !important;
+  background: #ffffff !important;
 
-/* Delete Button */
-.delete-button {
-  background-color: #f87171;
-  border: none;
-  color: #fff;
-  padding: 0.35rem;
-  border-radius: 50%;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-left: 0.5rem;
-  transition: background 0.2s, transform 0.2s;
+  color: #ef4444 !important;
+  font-size: 18px !important;
+
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.12),
+    inset 0 0 0 1px rgba(239, 68, 68, 0.15);
+
+  transition: all 0.3s ease;
 }
 
-.delete-button:hover {
-  background-color: #ef4444;
-  transform: translateY(-1px);
+/* Hover */
+.exam-actions .delete-button:hover {
+  background: #fff5f5 !important;
+  transform: translateY(-3px) scale(1.12);
+  box-shadow:
+    0 16px 35px rgba(239, 68, 68, 0.35),
+    inset 0 0 0 1px rgba(239, 68, 68, 0.35);
 }
 
-.delete-button svg {
-  font-size: 0.95rem;
+/* Active */
+.exam-actions .delete-button:active {
+  transform: scale(0.94);
 }
 
-/* Mobile Adjustment */
-@media (max-width: 480px) {
-  .exams-grid {
-    grid-template-columns: 1fr;
+
+/* ================================
+   RESPONSIVE
+================================ */
+@media (max-width: 640px) {
+  .exams-card {
+    padding: 22px;
   }
 
-  .exam-card {
-    padding: 0.8rem 1rem;
+  .exam-actions {
+    flex-direction: column;
   }
 
-  .exam-info h3 {
-    font-size: 1.05rem;
-  }
-
-  .exam-info p {
-    font-size: 0.85rem;
-  }
-
-  .allocate-button {
-    font-size: 0.85rem;
-    padding: 0.4rem 0.5rem;
+  .allocate-button,
+  .delete-button {
+    width: 100%;
   }
 }

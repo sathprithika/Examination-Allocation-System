@@ -154,6 +154,28 @@ exports.getSubjectById = async (req, res) => {
   }
 };
 
+
+/* -------- GET SUBJECT BY NAME -------- */
+exports.getSubjectByName = async (req, res) => {
+  try {
+    const name = req.params.name.trim().toUpperCase();
+
+    const subject = await Subject.findOne({ name });
+
+    if (!subject) {
+      return res.status(404).json({ message: "Subject not found" });
+    }
+
+    res.status(200).json(subject);
+  } catch (error) {
+    res.status(500).json({
+      message: "Failed to fetch subject",
+      error: error.message,
+    });
+  }
+};
+
+
 /* -------- UPDATE SUBJECT -------- */
 exports.updateSubject = async (req, res) => {
   try {

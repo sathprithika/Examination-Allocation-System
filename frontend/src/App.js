@@ -9,7 +9,7 @@ import CreateExam from "./pages/admin/CreateExam";
 import Exams from "./pages/admin/Exams";
 import SeatingPlan from "./pages/admin/SeatingPlan";
 
-import ExaminerDashboard from "./pages/examiner/ExaminerDashboard";
+// import ExaminerDashboard from "./pages/examiner/ExaminerDashboard";
 import StudentDashboard from "./pages/student/StudentDashboard";
 
 import ProtectedRoute from "./auth/ProtectedRoute";
@@ -34,12 +34,12 @@ function App() {
         <Route path="/admin/exams" element={<ProtectedRoute role="admin"><Exams /></ProtectedRoute>} />
         <Route path="/admin/seating/:id" element={<ProtectedRoute role="admin"><SeatingPlan /></ProtectedRoute>} />
 
-        {/* EXAMINER */}
+        {/* EXAMINER
         <Route path="/examiner" element={
           <ProtectedRoute role="examiner">
             <ExaminerDashboard />
           </ProtectedRoute>
-        } />
+        } /> */}
 
         {/* STUDENT */}
         <Route path="/student" element={

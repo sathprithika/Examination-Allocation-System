@@ -56,7 +56,7 @@ const Register = () => {
         <select onChange={(e) => setRole(e.target.value)}>
           <option value="STUDENT">Student</option>
           <option value="ADMIN">Admin</option>
-          <option value="EXAMINER">Examiner</option>
+          {/* <option value="EXAMINER">Examiner</option> */}
         </select>
 
         <button onClick={handleRegister}>Register</button>

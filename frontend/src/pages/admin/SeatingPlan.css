@@ -1,100 +1,186 @@
+/* ================================
+   GLOBAL THEME
+================================ */
+:root {
+  --primary: #6366f1;
+  --secondary: #22d3ee;
+  --glass: rgba(255, 255, 255, 0.75);
+  --border: rgba(255, 255, 255, 0.3);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ================================
+   PAGE BACKGROUND
+================================ */
 .seating-container {
   min-height: 100vh;
-  padding: 2rem;
-  background-color: #f9fafb;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding: 50px 20px;
+  background: linear-gradient(135deg, #eef2ff, #ecfeff);
+  display: flex;
+  justify-content: center;
+  font-family: "Poppins", sans-serif;
 }
 
-h2 {
+/* ================================
+   MAIN GLASS CARD
+================================ */
+.seating-card {
+  width: 100%;
+  max-width: 1200px;
+  padding: 35px;
+  border-radius: 22px;
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+  animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================================
+   TITLE
+================================ */
+.seating-card h2 {
   text-align: center;
-  font-size: 2rem;
-  color: #111827;
-  margin-bottom: 2rem;
+  font-size: 30px;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 30px;
 }
 
+/* ================================
+   LOADING
+================================ */
 .loading {
   text-align: center;
   font-size: 1.2rem;
-  color: #6b7280;
+  color: #64748b;
 }
 
-/* Grid of classrooms */
+/* ================================
+   CLASSROOM GRID
+================================ */
 .classrooms-grid {
   display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 28px;
 }
 
-/* Individual classroom card */
+/* ================================
+   CLASSROOM CARD
+================================ */
 .classroom-card {
-  background-color: #fff;
-  padding: 1rem;
-  border-radius: 0.8rem;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.95),
+    rgba(255, 255, 255, 0.75)
+  );
+  padding: 22px;
+  border-radius: 20px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.12);
+  transition: all 0.4s ease;
+  overflow: hidden;
+}
+
+/* Glow Border */
+.classroom-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  padding: 2px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.classroom-card:hover::before {
+  opacity: 1;
 }
 
 .classroom-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  transform: translateY(-8px);
 }
 
+/* ================================
+   CARD CONTENT
+================================ */
 .classroom-card h3 {
-  font-size: 1.2rem;
-  color: #7c3aed;
-  margin-bottom: 0.5rem;
+  font-size: 18px;
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 10px;
 }
 
 .allocations-list p {
-  font-size: 0.9rem;
-  color: #374151;
-  margin: 0.2rem 0;
+  font-size: 14px;
+  color: #475569;
+  margin: 6px 0;
 }
 
 .subject-name {
   font-weight: 600;
+  color: #1e293b;
 }
 
 .count {
-  color: #6b7280;
+  color: #64748b;
 }
 
-/* Download button */
+/* ================================
+   DOWNLOAD BUTTON
+================================ */
 .download-btn {
-  margin-top: 2rem;
+  margin: 35px auto 0;
   display: block;
-  padding: 0.6rem 1.2rem;
-  background-color: #7c3aed;
-  color: #fff;
+  padding: 14px 28px;
+  border-radius: 16px;
   border: none;
-  border-radius: 0.5rem;
-  font-weight: 600;
-  font-size: 1rem;
   cursor: pointer;
-  transition: background 0.2s;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  box-shadow: 0 14px 30px rgba(99, 102, 241, 0.45);
+  transition: all 0.35s ease;
 }
 
 .download-btn:hover {
-  background-color: #5b21b6;
+  transform: translateY(-3px) scale(1.06);
+  box-shadow: 0 20px 45px rgba(99, 102, 241, 0.65);
 }
 
-/* Responsive */
-@media (max-width: 480px) {
-  .classrooms-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .classroom-card h3 {
-    font-size: 1.1rem;
-  }
-
-  .allocations-list p {
-    font-size: 0.85rem;
+/* ================================
+   RESPONSIVE
+================================ */
+@media (max-width: 640px) {
+  .seating-card {
+    padding: 22px;
   }
 
   .download-btn {
     width: 100%;
-    font-size: 0.95rem;
-    padding: 0.5rem 1rem;
   }
 }

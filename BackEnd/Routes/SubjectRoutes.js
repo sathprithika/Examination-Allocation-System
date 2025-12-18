@@ -58,6 +58,7 @@ const {
   createSubject,
   getAllSubjects,
   getSubjectById,
+  getSubjectByName,
   updateSubject,
   deleteSubject,
 } = require("../Controllers/SubjectController");
@@ -84,15 +85,24 @@ router.get(
 
 // Get subject by ID
 router.get(
-  "getbyid/:id",
+  "/getbyid/:id",
   authenticateJWT,
   authorizeRoles("admin"),
   getSubjectById
 );
 
+
+router.get(
+  "/getbyname/:name",
+  authenticateJWT,
+  authorizeRoles("admin"),
+  getSubjectByName
+);
+
+
 // Update subject
 router.put(
-  "update/:id",
+  "/update/:id",
   authenticateJWT,
   authorizeRoles("admin"),
   updateSubject
